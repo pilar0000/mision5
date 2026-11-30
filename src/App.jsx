@@ -10,12 +10,14 @@ import { Hero } from "./components/Hero.jsx";
 import { Destinos } from "./components/Destinos.jsx";
 import { Experiencia } from "./components/Experiencia.jsx";
 import { Estadisticas } from "./components/Estadisticas.jsx";
+import { Reserva } from "./components/Reserva.jsx";
+import { Footer } from "./components/Footer.jsx";
 
 
 function App() {
 
-  // Recuperamos el tema guardado.
-  // Por defecto utilizamos el modo oscuro.
+  // Recuperamos la preferencia del usuario.
+  // El modo oscuro es el tema por defecto.
 
   const [modoOscuro, setModoOscuro] =
     useState(() => {
@@ -28,7 +30,8 @@ function App() {
     });
 
 
-  // Guardamos el tema seleccionado.
+  // Guardamos la preferencia cada vez
+  // que cambia el estado modoOscuro.
 
   useEffect(() => {
 
@@ -40,7 +43,7 @@ function App() {
   }, [modoOscuro]);
 
 
-  // Alternamos entre modo claro y oscuro.
+  // Función que alterna entre ambos temas.
 
   function cambiarTema() {
 
@@ -53,6 +56,9 @@ function App() {
 
   return (
 
+    // Activamos la variante dark de Tailwind
+    // mediante la clase del contenedor padre.
+
     <div className={modoOscuro ? "dark" : ""}>
 
       <div className="min-h-screen
@@ -61,7 +67,8 @@ function App() {
                       transition-colors duration-300
                       motion-reduce:transition-none">
 
-        {/* Barra de navegación */}
+
+        {/* Navegación y selector de tema */}
 
         <Navbar
           modoOscuro={modoOscuro}
@@ -69,46 +76,26 @@ function App() {
         />
 
 
-        <main>
+        {/* Contenido principal de la landing */}
 
-          {/* Portada */}
+        <main>
 
           <Hero />
 
-
-          {/* Destinos espaciales */}
-
           <Destinos />
-
-
-          {/* Ventajas de nuestra agencia */}
 
           <Experiencia />
 
-
-          {/* Estadísticas ilustrativas */}
-
           <Estadisticas />
 
-
-          {/* Sección provisional de reservas */}
-
-          <section
-            id="reservas"
-
-            className="py-seccion px-6
-                       text-center scroll-mt-24"
-          >
-
-            <h2 className="text-3xl font-bold">
-
-              Próximamente: reservas
-
-            </h2>
-
-          </section>
+          <Reserva />
 
         </main>
+
+
+        {/* Pie de página */}
+
+        <Footer />
 
       </div>
 
