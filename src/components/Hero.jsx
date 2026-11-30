@@ -41,7 +41,7 @@ export function Hero() {
 
       {/* Grid principal del Hero */}
 
-      <div className="relative max-w-7xl mx-auto
+      <div className="relative z-20 max-w-7xl mx-auto
                       px-6 lg:px-10
                       py-24 md:py-32 lg:py-40
                       grid grid-cols-1 lg:grid-cols-2

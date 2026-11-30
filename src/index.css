@@ -56,15 +56,17 @@
   /* Las estrellas cambian de intensidad */
   @keyframes brillar {
 
-    0%, 100% {
-      opacity: 0.2;
-    }
-
-    50% {
-      opacity: 0.8;
-    }
-
+  0%, 100% {
+    opacity: 0.3;
+    scale: 0.8;
   }
+
+  50% {
+    opacity: 1;
+    scale: 1.2;
+  }
+
+}
 
   /* Movimiento del indicador de scroll */
   @keyframes desplazar {
