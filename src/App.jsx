@@ -1,16 +1,19 @@
 // Hooks de React.
+
 import { useState, useEffect } from "react";
 
-// Componentes de nuestra landing.
+
+// Componentes de AstroTravel.
+
 import { Navbar } from "./components/Navbar.jsx";
 import { Hero } from "./components/Hero.jsx";
+import { Destinos } from "./components/Destinos.jsx";
 
 
 function App() {
 
   // Recuperamos el tema guardado.
-  // Si no existe ninguno, empezamos
-  // utilizando el modo oscuro.
+  // Por defecto utilizamos el modo oscuro.
 
   const [modoOscuro, setModoOscuro] =
     useState(() => {
@@ -25,9 +28,6 @@ function App() {
 
   // Guardamos la preferencia del usuario
   // cada vez que cambia el tema.
-  //
-  // localStorage es un sistema externo
-  // a React, por eso utilizamos useEffect.
 
   useEffect(() => {
 
@@ -39,7 +39,7 @@ function App() {
   }, [modoOscuro]);
 
 
-  // Invertimos el tema seleccionado.
+  // Alternamos entre los dos temas.
 
   function cambiarTema() {
 
@@ -60,41 +60,40 @@ function App() {
                       transition-colors duration-300
                       motion-reduce:transition-none">
 
-        {/* Pasamos el estado del tema
-            y su función mediante props. */}
+
+        {/* Barra de navegación */}
 
         <Navbar
+
           modoOscuro={modoOscuro}
+
           cambiarTema={cambiarTema}
+
         />
 
 
         <main>
 
+          {/* Portada principal */}
+
           <Hero />
 
-          {/* En las próximas fases
-              añadiremos estas secciones. */}
+
+          {/* Listado de destinos espaciales */}
+
+          <Destinos />
+
+
+          {/* Secciones que completaremos
+              en la siguiente fase. */}
 
           <section
-            id="destinos"
-            className="py-seccion px-6
-                       text-center scroll-mt-24"
-          >
 
-            <h2 className="text-3xl font-bold">
-
-              Próximamente: destinos espaciales
-
-            </h2>
-
-          </section>
-
-
-          <section
             id="experiencia"
+
             className="py-seccion px-6
                        text-center scroll-mt-24"
+
           >
 
             <h2 className="text-3xl font-bold">
@@ -107,9 +106,12 @@ function App() {
 
 
           <section
+
             id="reservas"
+
             className="py-seccion px-6
                        text-center scroll-mt-24"
+
           >
 
             <h2 className="text-3xl font-bold">
