@@ -1,0 +1,4 @@
+/* Importamos todas las utilidades de Tailwind CSS v4.
+   No necesitamos un archivo tailwind.config.js. */
+
+@import "tailwindcss";
