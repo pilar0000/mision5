@@ -8,6 +8,8 @@ import { useState, useEffect } from "react";
 import { Navbar } from "./components/Navbar.jsx";
 import { Hero } from "./components/Hero.jsx";
 import { Destinos } from "./components/Destinos.jsx";
+import { Experiencia } from "./components/Experiencia.jsx";
+import { Estadisticas } from "./components/Estadisticas.jsx";
 
 
 function App() {
@@ -26,8 +28,7 @@ function App() {
     });
 
 
-  // Guardamos la preferencia del usuario
-  // cada vez que cambia el tema.
+  // Guardamos el tema seleccionado.
 
   useEffect(() => {
 
@@ -39,7 +40,7 @@ function App() {
   }, [modoOscuro]);
 
 
-  // Alternamos entre los dos temas.
+  // Alternamos entre modo claro y oscuro.
 
   function cambiarTema() {
 
@@ -60,58 +61,43 @@ function App() {
                       transition-colors duration-300
                       motion-reduce:transition-none">
 
-
         {/* Barra de navegación */}
 
         <Navbar
-
           modoOscuro={modoOscuro}
-
           cambiarTema={cambiarTema}
-
         />
 
 
         <main>
 
-          {/* Portada principal */}
+          {/* Portada */}
 
           <Hero />
 
 
-          {/* Listado de destinos espaciales */}
+          {/* Destinos espaciales */}
 
           <Destinos />
 
 
-          {/* Secciones que completaremos
-              en la siguiente fase. */}
+          {/* Ventajas de nuestra agencia */}
+
+          <Experiencia />
+
+
+          {/* Estadísticas ilustrativas */}
+
+          <Estadisticas />
+
+
+          {/* Sección provisional de reservas */}
 
           <section
-
-            id="experiencia"
-
-            className="py-seccion px-6
-                       text-center scroll-mt-24"
-
-          >
-
-            <h2 className="text-3xl font-bold">
-
-              Próximamente: nuestra experiencia
-
-            </h2>
-
-          </section>
-
-
-          <section
-
             id="reservas"
 
             className="py-seccion px-6
                        text-center scroll-mt-24"
-
           >
 
             <h2 className="text-3xl font-bold">
