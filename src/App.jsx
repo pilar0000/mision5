@@ -1,18 +1,45 @@
-// Importamos useState para guardar
-// el tema seleccionado por el usuario.
+// Hooks de React.
+import { useState, useEffect } from "react";
 
-import { useState } from "react";
+// Componentes de nuestra landing.
+import { Navbar } from "./components/Navbar.jsx";
+import { Hero } from "./components/Hero.jsx";
 
 
 function App() {
 
-  // Inicialmente mostramos el modo oscuro.
+  // Recuperamos el tema guardado.
+  // Si no existe ninguno, empezamos
+  // utilizando el modo oscuro.
 
   const [modoOscuro, setModoOscuro] =
-    useState(true);
+    useState(() => {
+
+      const temaGuardado =
+        localStorage.getItem("astrotravel-tema");
+
+      return temaGuardado !== "claro";
+
+    });
 
 
-  // Cambiamos el tema al pulsar el botón.
+  // Guardamos la preferencia del usuario
+  // cada vez que cambia el tema.
+  //
+  // localStorage es un sistema externo
+  // a React, por eso utilizamos useEffect.
+
+  useEffect(() => {
+
+    localStorage.setItem(
+      "astrotravel-tema",
+      modoOscuro ? "oscuro" : "claro"
+    );
+
+  }, [modoOscuro]);
+
+
+  // Invertimos el tema seleccionado.
 
   function cambiarTema() {
 
@@ -25,87 +52,83 @@ function App() {
 
   return (
 
-    // Si modoOscuro es true, añadimos
-    // la clase dark al contenedor.
-
     <div className={modoOscuro ? "dark" : ""}>
 
-      <main className="min-h-screen flex flex-col
-                       items-center justify-center
-                       bg-lunar text-nebulosa
-                       dark:bg-espacio dark:text-white
-                       p-6 transition-colors duration-300">
+      <div className="min-h-screen
+                      bg-lunar text-nebulosa
+                      dark:bg-espacio dark:text-white
+                      transition-colors duration-300
+                      motion-reduce:transition-none">
+
+        {/* Pasamos el estado del tema
+            y su función mediante props. */}
+
+        <Navbar
+          modoOscuro={modoOscuro}
+          cambiarTema={cambiarTema}
+        />
 
 
-        {/* Botón para comprobar el modo oscuro */}
+        <main>
 
-        <button
-          type="button"
-          onClick={cambiarTema}
+          <Hero />
 
-          className="mb-10 px-5 py-3 rounded-full
-                     bg-nebulosa text-white
-                     dark:bg-lunar dark:text-espacio
-                     font-bold cursor-pointer
-                     hover:opacity-80
-                     focus-visible:ring-2
-                     focus-visible:ring-violeta"
-        >
+          {/* En las próximas fases
+              añadiremos estas secciones. */}
 
-          {modoOscuro
-            ? "☀️ Modo claro"
-            : "🌙 Modo oscuro"}
+          <section
+            id="destinos"
+            className="py-seccion px-6
+                       text-center scroll-mt-24"
+          >
 
-        </button>
+            <h2 className="text-3xl font-bold">
 
+              Próximamente: destinos espaciales
 
-        {/* Probamos nuestra animación personalizada.
+            </h2>
 
-            motion-safe permite aplicarla únicamente
-            si el usuario no ha pedido reducir movimiento. */}
-
-        <section className="text-center
-                            motion-safe:animate-entrada">
-
-          <span className="text-7xl">
-            🚀
-          </span>
+          </section>
 
 
-          <h1 className="mt-6 text-4xl md:text-6xl
-                         font-titulos font-bold
-                         text-violeta dark:text-galaxia">
+          <section
+            id="experiencia"
+            className="py-seccion px-6
+                       text-center scroll-mt-24"
+          >
 
-            AstroTravel
+            <h2 className="text-3xl font-bold">
 
-          </h1>
+              Próximamente: nuestra experiencia
 
+            </h2>
 
-          <p className="mt-4 text-lg
-                        text-slate-600 dark:text-slate-300">
-
-            Tu próxima aventura está más allá de la Tierra.
-
-          </p>
+          </section>
 
 
-          <div className="mt-8 inline-block
-                          rounded-full px-6 py-3
-                          bg-violeta text-white
-                          font-bold">
+          <section
+            id="reservas"
+            className="py-seccion px-6
+                       text-center scroll-mt-24"
+          >
 
-            Sistema de diseño preparado
+            <h2 className="text-3xl font-bold">
 
-          </div>
+              Próximamente: reservas
 
-        </section>
+            </h2>
 
-      </main>
+          </section>
+
+        </main>
+
+      </div>
 
     </div>
 
   );
 
 }
+
 
 export default App;
