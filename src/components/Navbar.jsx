@@ -1,25 +1,29 @@
-// El Navbar recibe el tema actual y la función
-// que permite cambiarlo mediante props.
-
 import { useState } from "react";
 
+import {
+  Rocket,
+  Sun,
+  Moon,
+  Menu,
+  X
+} from "lucide-react";
 
-export function Navbar({
-  modoOscuro,
-  cambiarTema
-}) {
 
-  // Controlamos si el menú móvil está abierto.
+export function Navbar({ modoOscuro, cambiarTema }) {
+
+  // Estado del menú desplegable móvil.
+
   const [menuAbierto, setMenuAbierto] =
     useState(false);
 
 
-  // Enlaces de navegación de la landing.
   const enlaces = [
+
     { nombre: "Inicio", destino: "#inicio" },
     { nombre: "Destinos", destino: "#destinos" },
     { nombre: "Experiencia", destino: "#experiencia" },
     { nombre: "Reservas", destino: "#reservas" }
+
   ];
 
 
@@ -28,8 +32,7 @@ export function Navbar({
     <header className="sticky top-0 z-50
                        border-b border-slate-200
                        dark:border-white/10
-                       bg-white/90
-                       dark:bg-espacio/90
+                       bg-white/90 dark:bg-espacio/90
                        backdrop-blur-xl">
 
       <nav className="max-w-7xl mx-auto
@@ -37,7 +40,8 @@ export function Navbar({
                       flex items-center
                       justify-between gap-4">
 
-        {/* Identidad de la marca */}
+
+        {/* Logotipo */}
 
         <a
           href="#inicio"
@@ -46,18 +50,20 @@ export function Navbar({
 
           <span className="size-10 rounded-xl
                            bg-violeta text-white
-                           flex items-center
-                           justify-center text-xl">
-            ✦
+                           flex items-center justify-center">
+
+            <Rocket size={23} aria-hidden="true" />
+
           </span>
 
-          <span className="font-titulos
-                           font-bold text-xl
-                           tracking-tight">
+          <span className="font-titulos font-bold
+                           text-xl tracking-tight">
 
             Astro<span className="text-violeta
                                   dark:text-galaxia">
+
               Travel
+
             </span>
 
           </span>
@@ -65,9 +71,7 @@ export function Navbar({
         </a>
 
 
-        {/* Navegación de escritorio.
-            Está oculta en móvil y se muestra
-            a partir del breakpoint md. */}
+        {/* Navegación de escritorio */}
 
         <div className="hidden md:flex
                         items-center gap-6 lg:gap-8">
@@ -77,10 +81,8 @@ export function Navbar({
             <a
               key={enlace.destino}
               href={enlace.destino}
-
               className="text-sm font-medium
-                         text-slate-600
-                         dark:text-slate-300
+                         text-slate-600 dark:text-slate-300
                          hover:text-violeta
                          dark:hover:text-galaxia
                          transition-colors"
@@ -95,11 +97,11 @@ export function Navbar({
         </div>
 
 
-        {/* Botones de la derecha */}
+        {/* Controles del Navbar */}
 
         <div className="flex items-center gap-3">
 
-          {/* Cambio de tema */}
+          {/* Selector de tema */}
 
           <button
             type="button"
@@ -112,45 +114,52 @@ export function Navbar({
             }
 
             className="size-11 rounded-full
-                       flex items-center
-                       justify-center
-                       bg-slate-100
-                       dark:bg-nebulosa
+                       flex items-center justify-center
+                       bg-slate-100 dark:bg-nebulosa
                        hover:bg-violeta/20
                        cursor-pointer
                        focus-visible:ring-2
                        focus-visible:ring-violeta"
           >
 
-            {modoOscuro ? "☀️" : "🌙"}
+            {modoOscuro
+              ? <Sun size={21} aria-hidden="true" />
+              : <Moon size={21} aria-hidden="true" />
+            }
 
           </button>
 
 
-          {/* Botón visible únicamente
-              en pantallas pequeñas */}
+          {/* Botón del menú móvil */}
 
           <button
             type="button"
 
             onClick={() =>
-              setMenuAbierto(!menuAbierto)
+              setMenuAbierto(anterior => !anterior)
             }
 
             aria-expanded={menuAbierto}
             aria-controls="menu-movil"
-            aria-label="Abrir o cerrar menú"
 
-            className="md:hidden size-11
-                       rounded-xl text-xl
-                       bg-slate-100
-                       dark:bg-nebulosa
+            aria-label={
+              menuAbierto
+                ? "Cerrar menú"
+                : "Abrir menú"
+            }
+
+            className="md:hidden size-11 rounded-xl
+                       flex items-center justify-center
+                       bg-slate-100 dark:bg-nebulosa
                        cursor-pointer
                        focus-visible:ring-2
                        focus-visible:ring-violeta"
           >
 
-            {menuAbierto ? "✕" : "☰"}
+            {menuAbierto
+              ? <X size={23} aria-hidden="true" />
+              : <Menu size={23} aria-hidden="true" />
+            }
 
           </button>
 
@@ -159,43 +168,44 @@ export function Navbar({
       </nav>
 
 
-      {/* Menú desplegable para móvil */}
+      {/* Menú móvil.
+          hidden permite ocultarlo sin eliminar
+          el elemento asociado a aria-controls. */}
 
-      {menuAbierto && (
+      <div
+        id="menu-movil"
 
-        <div
-          id="menu-movil"
+        className={
+          menuAbierto
 
-          className="md:hidden px-6 pb-6
-                     flex flex-col gap-4
-                     border-t border-slate-200
-                     dark:border-white/10"
-        >
+            ? "md:hidden px-6 pb-6 flex flex-col gap-4 border-t border-slate-200 dark:border-white/10"
 
-          {enlaces.map((enlace) => (
+            : "hidden"
+        }
+      >
 
-            <a
-              key={enlace.destino}
-              href={enlace.destino}
+        {enlaces.map((enlace) => (
 
-              onClick={() =>
-                setMenuAbierto(false)
-              }
+          <a
+            key={enlace.destino}
+            href={enlace.destino}
 
-              className="pt-4 font-medium
-                         hover:text-violeta
-                         dark:hover:text-galaxia"
-            >
+            onClick={() =>
+              setMenuAbierto(false)
+            }
 
-              {enlace.nombre}
+            className="pt-4 font-medium
+                       hover:text-violeta
+                       dark:hover:text-galaxia"
+          >
 
-            </a>
+            {enlace.nombre}
 
-          ))}
+          </a>
 
-        </div>
+        ))}
 
-      )}
+      </div>
 
     </header>
 

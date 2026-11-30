@@ -1,26 +1,10 @@
-/* Importamos Tailwind CSS v4.
-   Toda la configuración se realiza desde CSS. */
-
 @import "tailwindcss";
 
-
-/* =====================================
-   SISTEMA DE DISEÑO DE ASTROTRAVEL
-===================================== */
-
-/* @theme permite definir nuestros propios tokens.
-
-   Tailwind convierte estos valores en clases
-   que podemos utilizar directamente en React.
-
-   Ejemplo:
-   --color-espacio genera bg-espacio,
-   text-espacio, border-espacio, etc. */
+/* SISTEMA DE DISEÑO DE ASTROTRAVEL */
 
 @theme {
 
-  /* Colores personalizados de la marca */
-
+  /* Colores corporativos */
   --color-espacio: #080b1a;
   --color-nebulosa: #171d38;
   --color-violeta: #7c3aed;
@@ -28,37 +12,20 @@
   --color-estelar: #22d3ee;
   --color-lunar: #f1f5f9;
 
-
   /* Tipografías */
-
   --font-titulos: "Arial", sans-serif;
   --font-cuerpo: "Segoe UI", sans-serif;
 
-
-  /* Espaciado personalizado */
-
+  /* Espaciado de las secciones */
   --spacing-seccion: 5rem;
 
-
-  /* =================================
-     ANIMACIÓN DE ENTRADA - BONUS
-  ================================= */
-
-  /* Registramos una animación como
-     utilidad personalizada de Tailwind.
-
-     Podremos utilizarla mediante
-     la clase animate-entrada. */
-
+  /* Utilidades de animación personalizadas */
   --animate-entrada: entrada 0.8s ease-out both;
+  --animate-flotar: flotar 6s ease-in-out infinite;
+  --animate-brillar: brillar 4s ease-in-out infinite;
+  --animate-desplazar: desplazar 2s ease-in-out infinite;
 
-
-  /* La animación empieza con el elemento
-     transparente y desplazado hacia abajo.
-
-     Después aparece progresivamente
-     hasta alcanzar su posición normal. */
-
+  /* Animación de aparición: bonus de la misión */
   @keyframes entrada {
 
     from {
@@ -73,51 +40,68 @@
 
   }
 
+  /* Movimiento suave del planeta */
+  @keyframes flotar {
+
+    0%, 100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-12px);
+    }
+
+  }
+
+  /* Las estrellas cambian de intensidad */
+  @keyframes brillar {
+
+    0%, 100% {
+      opacity: 0.2;
+    }
+
+    50% {
+      opacity: 0.8;
+    }
+
+  }
+
+  /* Movimiento del indicador de scroll */
+  @keyframes desplazar {
+
+    0%, 100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(6px);
+    }
+
+  }
+
 }
 
-
-/* =====================================
-   MODO OSCURO MANUAL
-===================================== */
-
-/* Por defecto, Tailwind utiliza las
-   preferencias de color del sistema.
-
-   Con esta configuración podemos
-   activar el modo oscuro manualmente
-   añadiendo la clase dark al HTML. */
-
+/* Activación manual del modo oscuro */
 @custom-variant dark (&:where(.dark, .dark *));
 
-
-/* =====================================
-   ESTILOS GLOBALES
-===================================== */
-
-/* Evitamos que la navegación entre
-   secciones sea demasiado brusca. */
+/* Estilos globales */
 
 html {
   scroll-behavior: smooth;
 }
-
-
-/* Eliminamos el margen por defecto
-   y utilizamos nuestra fuente personalizada. */
 
 body {
   margin: 0;
   font-family: var(--font-cuerpo);
 }
 
+/* Color al seleccionar texto */
+::selection {
+  background: #7c3aed;
+  color: white;
+}
 
-/* =====================================
-   ACCESIBILIDAD
-===================================== */
-
-/* Respetamos a los usuarios que prefieren
-   reducir el movimiento de las animaciones. */
-
+/* Accesibilidad: reducir movimiento */
 @media (prefers-reduced-motion: reduce) {
 
   html {
